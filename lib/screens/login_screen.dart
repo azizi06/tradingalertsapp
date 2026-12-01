@@ -231,6 +231,7 @@ class _LoginPageState extends State<LoginPage> {
                                         'Failed to login with error code: ${e.code}, ${e.message}');
                                   }
                                 }
+                                
                               }
                             },
                             child: Text(

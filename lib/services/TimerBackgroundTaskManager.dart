@@ -18,7 +18,7 @@ class TimerBackgroundTaskManager {
   }
 
   void _startTimer() {
-    _timer = Timer.periodic(Duration(seconds: 60), (timer) async {
+    _timer = Timer.periodic(Duration(seconds: 20), (timer) async {
       debugPrint("Checking Alerts ... ");
       if (FirebaseAuth.instance.currentUser == null) {
         return;

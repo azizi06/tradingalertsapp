@@ -153,12 +153,10 @@ Future<Map<String, dynamic>?> fetchPrice(String coinID) async {
 
 Future<void> updateIsNotified(String alertId) async {
   try {
-    // Reference the document by its unique ID (alertId)
     DocumentReference alertDoc = FirebaseFirestore.instance
-        .collection('alerts') // Replace with your Firestore collection name
+        .collection('alerts') 
         .doc(alertId);
 
-    // Update the isNotified field to true
     await alertDoc.update({
       'isNotified': true,
     });
@@ -174,18 +172,15 @@ Future<void> updateIsNotified(String alertId) async {
 Future<Map<String, dynamic>?> getCoinPriceById(String coinID) async {
   print("getting price from json");
   try {
-    // Load the JSON string from the assets
     final String jsonString =
         await rootBundle.loadString('assets/data/market.json');
 
-    // Decode the JSON string into a Dart object
     final List<dynamic> jsonData = jsonDecode(jsonString);
 
-    // Ensure the JSON data is a list of maps
+  
     final List<Map<String, dynamic>> data =
         List<Map<String, dynamic>>.from(jsonData);
 
-    // Search for the coin with the given ID
     final coin = data.firstWhere(
       (coin) => coin['id'] == coinID,
       orElse: () => {},
