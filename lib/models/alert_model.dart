@@ -5,28 +5,15 @@ class AlertType {
   static const String change24HBelow = "24H change is below";
 }
 
-/// Represents a price alert for a specific cryptocurrency.
 class AlertModel {
-  /// The unique identifier of the cryptocurrency.
   final String coinID;
 
-  /// The type of stock alert.
   final String type;
-
-  /// The current price of the cryptocurrency.
   final double coinPrice;
-
-  /// The target value for triggering the alert.
   final double value;
-
-  /// Indicates if the alert has been notified to the user.
   final bool isNotified;
-
-  /// The Firebase Cloud Messaging token for notifications.
   final String fcmToken;
-
   final String uid;
-
   final DateTime createdAt;
 
   String? documentId;

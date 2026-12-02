@@ -24,7 +24,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 
 import 'package:firebase_core/firebase_core.dart';
 import 'firebase_options.dart';
-
+import 'package:flutter/foundation.dart';
 import 'package:stocksalertapp/screens/signup_screen.dart';
 import 'package:stocksalertapp/screens/login_screen.dart';
 import 'package:stocksalertapp/screens/favoris_screen.dart';
@@ -98,7 +98,15 @@ void main() async {
   await Firebase.initializeApp(
     options: DefaultFirebaseOptions.currentPlatform,
   );
-  await FirebaseMessagingService().initialize();
+
+  //await FirebaseMessagingService().initialize();
+  if (!kIsWeb) {
+    try {
+      await FirebaseMessagingService().initialize();
+    } catch (e) {
+      debugPrint('FCM initialization failed: $e');
+    }
+  }
   NotificationService notificationService = NotificationService();
   notificationService.initializeNotifications();
   BackgroundTaskManager().initialize();
@@ -108,7 +116,7 @@ void main() async {
 
 class MyApp extends StatelessWidget {
   const MyApp({Key? key}) : super(key: key);
-  //# const MyApp({super.key});
+ 
   @override
   Widget build(BuildContext context) {
     // ignore: unused_local_variable
